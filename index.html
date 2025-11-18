@@ -7,226 +7,207 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500;700&display=swap');
 
-        /* Bakgrunn som beveger seg */
+        /* --- BAKGRUNN OG BASIS --- */
         body {
             margin: 0;
             padding: 0;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab, #fffc00);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
+            /* Mykere, romantisk gradient */
+            background: linear-gradient(120deg, #fccb90 0%, #d57eeb 100%);
             font-family: 'Poppins', sans-serif;
             overflow-x: hidden;
             min-height: 100vh;
             display: flex;
             justify-content: center;
-            align-items: flex-start; /* Bedre for scrolling på mobil */
+            align-items: flex-start;
         }
 
-        /* Selve kortet */
+        /* --- KORTET --- */
         .card {
-            background: rgba(255, 255, 255, 0.92);
-            border-radius: 25px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
             padding: 30px 20px;
             margin: 20px 15px;
             max-width: 500px;
             width: 100%;
             text-align: center;
             position: relative;
-            z-index: 10;
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            animation: slideUp 0.8s ease-out;
+            z-index: 50; /* Høyere enn ballongene */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: slideUp 1s ease-out;
         }
 
         h1 {
             font-family: 'Dancing Script', cursive;
-            color: #d6336c;
-            font-size: 2.8rem; /* Stor og fin på mobil */
-            margin: 10px 0;
-            line-height: 1.1;
-            text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+            color: #c2185b;
+            font-size: 2.8rem;
+            margin: 5px 0 15px 0;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
         }
 
         .love-note {
             font-size: 1rem;
-            color: #444;
-            margin: 15px 0;
-            line-height: 1.5;
-        }
-
-        .love-note strong {
-            color: #d6336c;
+            color: #333;
+            margin-bottom: 20px;
         }
 
         .heart-beat {
             color: #ff2d55;
             display: inline-block;
             animation: heartBeat 1s infinite;
-            font-size: 1.5rem;
-            vertical-align: middle;
         }
 
-        /* Bilde styling */
+        /* Bilde */
         .photo-container {
-            position: relative;
-            width: 100%;
-            margin: 15px 0;
+            margin: 10px 0 20px 0;
         }
-
         .family-photo {
             width: 100%;
             border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-            border: 4px solid white;
-            display: block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 3px solid white;
         }
 
-        /* Tidslinje / Detaljer */
+        /* Tidslinje */
         .timeline {
             text-align: left;
-            margin-top: 25px;
-            background: #fff0f3;
-            border-radius: 20px;
+            background: #fff5f7;
+            border-radius: 15px;
             padding: 20px;
-            border: 1px dashed #ffaec0;
+            border: 1px dashed #ff80ab;
         }
-
         .timeline h3 {
             font-family: 'Dancing Script', cursive;
-            color: #d6336c;
+            color: #c2185b;
             font-size: 1.8rem;
-            margin: 0 0 20px 0;
+            margin-top: 0;
             text-align: center;
         }
-
         .event {
             display: flex;
-            margin-bottom: 18px;
-            align-items: flex-start;
-            opacity: 0; /* For animasjon */
-            animation: fadeIn 0.5s forwards;
+            align-items: center;
+            margin-bottom: 15px;
         }
-
-        .event:nth-child(2) { animation-delay: 0.5s; }
-        .event:nth-child(3) { animation-delay: 1.0s; }
-        .event:nth-child(4) { animation-delay: 1.5s; }
-
         .time-badge {
-            background: #d6336c;
+            background: #e91e63;
             color: white;
-            padding: 5px 10px;
-            border-radius: 10px;
+            padding: 5px 8px;
+            border-radius: 8px;
             font-weight: bold;
             font-size: 0.8rem;
-            margin-right: 12px;
-            min-width: 60px;
+            min-width: 55px;
             text-align: center;
-            box-shadow: 0 2px 5px rgba(214, 51, 108, 0.3);
+            margin-right: 15px;
         }
-
-        .info p {
-            margin: 0;
-            font-size: 0.95rem;
-            color: #333;
-        }
-        
-        .info small {
-            color: #666;
-            display: block;
-            margin-top: 2px;
-        }
+        .info p { margin: 0; font-weight: 600; color: #444; }
+        .info small { color: #777; }
 
         /* Knapper */
-        .button-group {
-            margin-top: 25px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
         .btn {
             display: block;
-            background: linear-gradient(45deg, #ff4b1f, #ff9068);
+            background: #e91e63;
             color: white;
             text-decoration: none;
             padding: 15px;
             border-radius: 50px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 1.1rem;
-            box-shadow: 0 5px 15px rgba(255, 75, 31, 0.3);
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(233, 30, 99, 0.3);
+            transition: 0.2s;
+        }
+        .btn.secondary { background: #00897b; box-shadow: 0 4px 10px rgba(0, 137, 123, 0.3); }
+        .btn:active { transform: scale(0.98); }
+
+        /* --- FORBEDREDE BALLONGER --- */
+        .balloon-container {
+            position: fixed;
+            bottom: -150px;
+            z-index: 10; /* Bak kortet hvis de treffer, men synlig */
+            cursor: pointer;
+            /* Variabel for farge som settes i JS */
+            --bg-color: #ff4081; 
+            animation: floatUp linear forwards;
+        }
+
+        /* Selve ballongkroppen */
+        .balloon {
+            width: 70px;
+            height: 85px;
+            background-color: var(--bg-color);
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; /* Egg-form */
+            box-shadow: inset -5px -5px 12px rgba(0,0,0,0.1); /* Skygge inni */
+            position: relative;
             transition: transform 0.2s;
         }
 
-        .btn.secondary {
-            background: linear-gradient(45deg, #11998e, #38ef7d);
-            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
-        }
-
-        .btn:active {
-            transform: scale(0.95);
-        }
-
-        /* Ballonger */
-        .balloon {
-            position: fixed;
-            bottom: -120px;
+        /* Glans / Lysrefleksjon (Gjør den shiny) */
+        .balloon::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            width: 12px;
+            height: 25px;
             border-radius: 50%;
-            z-index: 20;
-            cursor: pointer;
-            user-select: none;
-            /* Touch-action manipulation for raskere respons på mobil */
-            touch-action: manipulation; 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 1.5rem;
-            box-shadow: inset -5px -5px 0 rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.8); /* Hvit gjenskinn */
+            transform: rotate(25deg);
         }
 
+        /* Knuten i bunnen */
         .balloon::after {
             content: '';
             position: absolute;
-            bottom: -12px;
-            width: 2px;
-            height: 50px;
-            background: rgba(255,255,255,0.6);
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 10px solid var(--bg-color); /* Samme farge som ballong */
         }
 
-        .popped {
-            animation: popAnim 0.2s ease-out forwards !important;
-        }
-
-        /* Sommerfugl */
-        .butterfly {
-            position: fixed;
-            z-index: 5;
-            font-size: 2rem;
-            pointer-events: none;
-            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
-        }
-
-        /* Konfetti */
-        .confetti {
+        /* Tråden */
+        .string {
             position: absolute;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            animation: confettiFall linear forwards;
-            z-index: 1;
+            top: 85px; /* Rett under ballongen */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: rgba(0,0,0,0.4);
+            transform-origin: top center;
+            /* Litt svai i tråden */
+            animation: stringSway 2s ease-in-out infinite alternate;
         }
 
-        /* Animasjoner Keyframes */
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
+        /* Smelle-effekt */
+        .popped .balloon {
+            transform: scale(1.2);
+            opacity: 0;
+            transition: all 0.1s ease-out;
+        }
+        .popped::after {
+            content: '💥';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 40px;
         }
 
-        @keyframes slideUp {
-            from { transform: translateY(50px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+        /* --- ANIMASJONER --- */
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); }
+            25% { transform: translateY(-30vh) translateX(15px) rotate(5deg); }
+            50% { transform: translateY(-60vh) translateX(-15px) rotate(-5deg); }
+            75% { transform: translateY(-90vh) translateX(10px) rotate(3deg); }
+            100% { transform: translateY(-130vh) translateX(0) rotate(0deg); }
+        }
+
+        @keyframes stringSway {
+            from { transform: translateX(-50%) rotate(-5deg); }
+            to { transform: translateX(-50%) rotate(5deg); }
         }
 
         @keyframes heartBeat {
@@ -234,40 +215,37 @@
             25% { transform: scale(1.3); }
         }
 
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateX(0); }
-            from { opacity: 0; transform: translateX(-20px); }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
 
-        @keyframes floatUp {
-            0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
-            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0.9; }
+        /* Konfetti */
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: gold;
+            animation: fall 4s linear forwards;
+            z-index: 1;
         }
-
-        @keyframes popAnim {
-            0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.8; }
-            100% { transform: scale(0); opacity: 0; }
-        }
-
-        @keyframes flutter {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            25% { transform: translate(20vw, -10vh) rotate(20deg); }
-            50% { transform: translate(-10vw, -20vh) rotate(-20deg); }
-            75% { transform: translate(10vw, -30vh) rotate(10deg); }
-            100% { transform: translate(0, -50vh) rotate(0deg); }
-        }
-
-        @keyframes confettiFall {
+        @keyframes fall {
             to { transform: translateY(100vh) rotate(720deg); }
         }
 
-        /* Hjelpetekst for ballonger */
-        .hint {
-            font-size: 0.8rem;
-            color: #888;
-            margin-top: 10px;
-            font-style: italic;
+        .butterfly {
+            position: fixed;
+            font-size: 2rem;
+            z-index: 60;
+            pointer-events: none;
+            animation: butterflyFly 15s linear infinite;
+        }
+        @keyframes butterflyFly {
+            0% { transform: translate(-10vw, 10vh); }
+            25% { transform: translate(30vw, -10vh) rotate(10deg); }
+            50% { transform: translate(60vw, 20vh) rotate(-10deg); }
+            75% { transform: translate(80vw, -20vh) rotate(10deg); }
+            100% { transform: translate(110vw, 0vh); }
         }
 
     </style>
@@ -275,152 +253,120 @@
 <body>
 
     <div class="card">
-        <h1>Gratulerer med dagen, Monika!</h1>
+        <h1>Gratulerer Monika!</h1>
         
         <div class="photo-container">
-            <img src="https://storage.googleapis.com/files_webpage/Privat/Generated%20Image%20November%2018%2C%202025%20-%206_54PM.png" alt="Emil, Monika og deg" class="family-photo">
+            <img src="https://storage.googleapis.com/files_webpage/Privat/Generated%20Image%20November%2018%2C%202025%20-%206_54PM.png" alt="Familien" class="family-photo">
         </div>
 
         <div class="love-note">
-            Til verdens beste Monika,<br>
-            Jeg og Emil elsker deg over alt på jord! <span class="heart-beat">❤️</span>
+            Jeg og Emil elsker deg over alt på jord! <span class="heart-beat">❤️</span><br>
+            Ha en fantastisk bursdag!
         </div>
 
         <div class="timeline">
-            <h3>Kveldens planer ✨</h3>
+            <h3>Kveldens Plan 🥂</h3>
             
             <div class="event">
                 <div class="time-badge">18:30</div>
                 <div class="info">
-                    <p><strong>Barnevakten kommer</strong></p>
-                    <small>Vi har frikveld! 👶💤</small>
+                    <p>Barnevakt</p>
+                    <small>Vi har frikveld! 👶</small>
                 </div>
             </div>
 
             <div class="event">
                 <div class="time-badge">19:30</div>
                 <div class="info">
-                    <p><strong>Middag på Firelake</strong></p>
-                    <small>Med Bjarte og Martina 🥂</small>
+                    <p>Firelake Restaurant</p>
+                    <small>Middag med Bjarte & Martina</small>
                 </div>
             </div>
 
             <div class="event">
                 <div class="time-badge">Sted</div>
                 <div class="info">
-                    <p><strong>Olav V s gate 3</strong></p>
-                    <small>4002 Stavanger</small>
+                    <p>Olav V s gate 3</p>
+                    <small>Stavanger</small>
                 </div>
             </div>
         </div>
 
-        <div class="button-group">
-            <a href="https://maps.app.goo.gl/L8YfXooPpvmRXWuw7" target="_blank" class="btn secondary">📍 Åpne Kart / Veibeskrivelse</a>
-            <a href="https://firelake.no/no/home-norsk-bokmal/" target="_blank" class="btn">🍽️ Se menyen</a>
-        </div>
-
-        <div class="hint">Tips: Trykk på ballongene for å smelle dem! 🎈💥</div>
+        <a href="https://firelake.no/no/home-norsk-bokmal/" target="_blank" class="btn">🍽️ Se menyen</a>
+        <a href="https://maps.app.goo.gl/L8YfXooPpvmRXWuw7" target="_blank" class="btn secondary">📍 Kart / Veibeskrivelse</a>
+    
+        <p style="margin-top: 20px; color:#888; font-size:0.8rem;">(Psst: Trykk på ballongene for å smelle dem!)</p>
     </div>
 
     <script>
-        // --- 1. KONFETTI FUNKSJON ---
-        function spawnConfetti() {
-            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f', '#fa0'];
-            for (let i = 0; i < 100; i++) {
-                const confetti = document.createElement('div');
-                confetti.classList.add('confetti');
-                confetti.style.left = Math.random() * 100 + 'vw';
-                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
-                confetti.style.opacity = Math.random();
-                confetti.style.top = -10 + 'px';
-                
-                document.body.appendChild(confetti);
-
-                setTimeout(() => confetti.remove(), 5000);
+        // --- KONFETTI START ---
+        function startConfetti() {
+            const colors = ['#ffc107', '#f44336', '#2196f3', '#4caf50', '#9c27b0'];
+            for(let i=0; i<80; i++){
+                let c = document.createElement('div');
+                c.classList.add('confetti');
+                c.style.left = Math.random()*100 + 'vw';
+                c.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+                c.style.animationDuration = (Math.random()*3 + 2) + 's';
+                c.style.top = '-10px';
+                document.body.appendChild(c);
             }
         }
-        // Kjør konfetti når siden laster
-        window.onload = spawnConfetti;
+        window.onload = startConfetti;
 
-
-        // --- 2. BALLONG LOGIKK ---
-        function createBalloon() {
-            const balloon = document.createElement('div');
-            balloon.classList.add('balloon');
+        // --- NYE REALISTISKE BALLONGER ---
+        function spawnBalloon() {
+            const container = document.createElement('div');
+            container.classList.add('balloon-container');
             
-            // Farger
-            const colors = ['#ff718d', '#fdffb6', '#9bf6ff', '#a0c4ff', '#bdb2ff', '#ffc6ff'];
+            // Posisjon og fart
+            container.style.left = Math.random() * 90 + 'vw';
+            const duration = Math.random() * 6 + 8; // 8 til 14 sekunder
+            container.style.animationDuration = duration + 's';
+
+            // Ballong Farge (Sterkere, fine farger)
+            const colors = ['#e91e63', '#9c27b0', '#2196f3', '#ff9800', '#4caf50', '#00bcd4'];
             const color = colors[Math.floor(Math.random() * colors.length)];
-            balloon.style.backgroundColor = color;
-            
-            // Posisjon og størrelse
-            balloon.style.left = Math.random() * 90 + 'vw'; // Unngå helt i kanten
-            const size = Math.random() * 40 + 40; // Litt større ballonger for mobil
-            balloon.style.width = size + 'px';
-            balloon.style.height = (size * 1.2) + 'px';
-            
-            // Animasjonstid
-            const duration = Math.random() * 5 + 8;
-            balloon.style.animation = `floatUp ${duration}s linear forwards`;
+            container.style.setProperty('--bg-color', color);
 
-            // Klikk event (Smelle ballong)
-            balloon.addEventListener('click', function() {
-                this.classList.add('popped');
-                this.innerText = '💥';
-                // Spill lyd hvis du vil? (Krever brukerinteraksjon først)
-                setTimeout(() => this.remove(), 200);
-            });
-            
-            // Touch event for mobil
-            balloon.addEventListener('touchstart', function(e) {
-                e.preventDefault(); // Hindre scrolling når man treffer ballong
-                this.classList.add('popped');
-                this.innerText = '💥';
-                setTimeout(() => this.remove(), 200);
-            });
+            // HTML struktur for ballong + tråd
+            container.innerHTML = `
+                <div class="balloon"></div>
+                <div class="string"></div>
+            `;
 
-            document.body.appendChild(balloon);
+            // Klikk / Touch funksjon
+            const pop = (e) => {
+                e.preventDefault(); // Stopp scrolling ved treff
+                container.classList.add('popped');
+                setTimeout(() => container.remove(), 200);
+            };
+            container.addEventListener('click', pop);
+            container.addEventListener('touchstart', pop);
 
-            // Fjern hvis den flyr ut av skjermen
+            document.body.appendChild(container);
+
+            // Rydd opp etter animasjon
             setTimeout(() => {
-                if(balloon.parentNode) balloon.remove();
+                if(container.parentNode) container.remove();
             }, duration * 1000);
         }
 
-        // Start ballong-strømmen
-        setInterval(createBalloon, 600); 
+        // Start ballonger
+        setInterval(spawnBalloon, 800);
+        spawnBalloon(); // En med en gang
 
-
-        // --- 3. SOMMERFUGL LOGIKK ---
-        function createButterfly() {
-            const butterfly = document.createElement('div');
-            butterfly.classList.add('butterfly');
-            butterfly.innerText = '🦋';
-            
-            // Tilfeldig start høyde
-            butterfly.style.top = Math.random() * 100 + 'vh';
-            
-            // Størrelse
-            butterfly.style.fontSize = (Math.random() * 20 + 20) + 'px';
-            
-            // Animasjon
-            const duration = Math.random() * 10 + 15;
-            butterfly.style.animation = `flutter ${duration}s linear infinite`;
-            
-            // Tilfeldig startposisjon X
-            butterfly.style.left = '-50px';
-
-            document.body.appendChild(butterfly);
-
-            setTimeout(() => {
-                butterfly.remove();
-            }, duration * 1000);
+        // --- SOMMERFUGLER ---
+        function spawnButterfly() {
+            const b = document.createElement('div');
+            b.classList.add('butterfly');
+            b.innerText = '🦋';
+            b.style.top = Math.random() * 80 + 'vh';
+            b.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            document.body.appendChild(b);
+            setTimeout(() => b.remove(), 20000);
         }
-
-        // Start sommerfugler
-        setInterval(createButterfly, 3000);
-        createButterfly();
+        setInterval(spawnButterfly, 4000);
 
     </script>
 </body>
